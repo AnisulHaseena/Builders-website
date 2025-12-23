@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magizh Builders</title>
+<style>
+    *,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #ffffff;
+  color: #000;
+}
+
+/* Container */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.header {
+  background: #004663;
+  color: #ffffff;
+}
+
+.nav-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80px;
+}
+
+/* Logo */
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.logo-main {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.logo-sub {
+  font-size: 12px;
+  letter-spacing: 6px;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  list-style: none;
+  gap: 32px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-links a.active {
+  text-decoration: underline;
+}
+
+/* Auth links */
+.auth-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.auth-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.slash {
+  color: #ffffff;
+}
+@media (max-width: 768px) {
+  .nav-container {
+    height: 64px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .nav-links {
+    position: fixed;
+    inset: 64px 0 auto 0;
+    background: #004663;
+    flex-direction: column;
+    padding: 16px 0 24px;
+    gap: 16px;
+    transform: translateY(-120%);
+    transition: transform 0.25s ease-out;
+    z-index: 1000;
+  }
+
+  .nav-links.open {
+    transform: translateY(0);
+  }
+
+  .auth-links {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+}
+@media (max-width: 480px) {
+  .logo-main {
+    font-size: 16px;
+  }}
+ .projects-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("bg.jpg")
+              center/cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Overlay */
+.projects-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 60, 90, 0.55);
+}
+
+/* Content */
+.projects-content {
+  position: relative;
+  text-align: center;
+  color: #fff;
+  padding: 20px;
+}
+
+.projects-content h1 {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.projects-content h2 {
+  font-size: 3rem;
+  font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .projects-content h1 {
+    font-size: 3.2rem;
+  }
+  .projects-content h2 {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-content h1 {
+    font-size: 2.5rem;
+  }
+  .projects-content h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .projects-content h1 {
+    font-size: 2rem;
+  }
+  .projects-content h2 {
+    font-size: 1.6rem;
+  }
+}
+.project-section {
+  padding: 80px 6%;
+  background: #f6f6f6;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.08);
+}
+
+/* Gallery */
+.project-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 10px;
+  padding: 10px;
+}
+
+.project-gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.gallery-left {
+  height: 470px;
+}
+
+.gallery-right {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: 440px;
+}
+
+/* Content */
+.project-details {
+  padding: 28px;
+}
+
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title-row h3 {
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.status {
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status.ongoing {
+  background: #e6f3ee;
+  color: #177c53;
+}
+
+.status.ongoing .dot {
+  background: #177c53;
+}
+
+.info-row {
+  display: flex;
+  gap: 30px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.info-item {
+  font-size: 16px;
+  color: #444;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-left,
+  .gallery-right {
+    height: auto;
+  }
+
+  .gallery-right {
+    grid-template-rows: none;
+  }
+
+  .project-gallery img {
+    height: 260px;
+  }
+
+  .title-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+.site-footer {
+  background: #004663;
+  color: #ffffff;
+  padding: 40px 60px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif; /* sans-serif */ 
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.6fr;
+  column-gap: 80px;
+}
+
+/* Brand */
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.footer-logo-circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-logo-icon {
+  font-size: 18px;
+  font-weight: 700;
+  color: #004663;
+}
+
+.footer-brand-text {
+  font-size: 24px;
+  font-weight: 700; 
+}
+
+/* Columns */
+.footer-column {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.footer-heading {
+  font-size: 18px;
+  font-weight: 700; /* heading bold */
+  margin-bottom: 4px;
+}
+
+.footer-link {
+  font-size: 15px;
+  font-weight: 400; /* body regular */ 
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-link:hover {
+  text-decoration: underline;
+}
+
+/* Contact */
+.footer-contact {
+  max-width: 320px;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.footer-icon {
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.footer-contact-text {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Responsive layout */
+@media (max-width: 960px) {
+  .site-footer {
+    padding: 32px 24px;
+  }
+
+  .footer-container {
+    grid-template-columns: 1.6fr 1fr 1.2fr;
+    row-gap: 32px;
+  }
+
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    row-gap: 24px;
+  }
+
+  .footer-brand-text {
+    font-size: 22px;
+  }
+
+  .footer-heading {
+    font-size: 17px;
+  }
+
+  .footer-link,
+  .footer-contact-text {
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container nav-container">
+      <div class="logo-area">
+        <div class="logo-circle">
+        <img src="logo.png">
+        </div>
+      </div>
+
+      <nav class="nav">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="home.html" class="active">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="career.html">Career</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="contact.html">Contact us</a></li>
+        </ul>
+        <div class="auth-links">
+          <a href="login.html" class="auth-link">Login</a>
+          <span class="slash">/</span>
+          <a href="signup.html" class="auth-link">Signup</a>
+        </div>
+
+        <!-- Mobile menu icon -->
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header><br><br>
+ <section class="projects-section">
+  <div class="projects-content">
+    <h1>Our Projects</h1>
+    <h2>Luxury Properties</h2>
+  </div>
+</section>
+
+<section class="project-section">
+  <div class="project-card">
+
+    <!-- Image Grid -->
+    <div class="project-gallery">
+      <div class="gallery-left">
+        <img src="per1.jpg" alt="">
+      </div>
+
+      <div class="gallery-right">
+        <img src="per2.jpg" alt="">
+        <img src="per3.jpg" alt="">
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="project-details">
+      <div class="title-row">
+        <h3>Perungudi</h3>
+
+        <span class="status ongoing">
+          <span class="dot"></span> Ongoing
+        </span>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          🏢 <span>Stilt + 16 Floors</span>
+        </div>
+        <div class="info-item">
+          📐 <span>2,00,000 Sq.ft</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="project-section">
+  <div class="project-card">
+
+    <!-- Image Grid -->
+    <div class="project-gallery">
+      <div class="gallery-left">
+        <img src="blu1.jpg" alt="">
+      </div>
+
+      <div class="gallery-right">
+        <img src="blu2.jpg" alt="">
+        <img src="blu3.jpg" alt="">
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="project-details">
+      <div class="title-row">
+        <h3>Perungudi</h3>
+
+        <span class="status ongoing">
+          <span class="dot"></span> On Going
+        </span>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          🏢 <span>Stilt + 1 Floors</span>
+        </div>
+        <div class="info-item">
+          📐 <span>40,000 Sq.ft</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="project-section">
+  <div class="project-card">
+
+    <!-- Image Grid -->
+    <div class="project-gallery">
+      <div class="gallery-left">
+        <img src="k1.jpg" alt="">
+      </div>
+
+      <div class="gallery-right">
+        <img src="k2.jpg" alt="">
+        <img src="k3.jpg" alt="">
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="project-details">
+      <div class="title-row">
+        <h3>Kodambakkam</h3>
+
+        <span class="status ongoing">
+          <span class="dot"></span> On Going
+        </span>
+      </div>
+
+      <div class="info-row">
+        <div class="info-item">
+          🏢 <span>Stilt + 1 Floors</span>
+        </div>
+        <div class="info-item">
+          📐 <span>40,000 Sq.ft</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <footer class="site-footer">
+  <div class="footer-container">
+    <!-- Logo / Brand -->
+    <div class="footer-brand">
+      <div class="footer-logo-circle">
+        <span class="footer-logo-icon">
+            <img src="logo.png">
+        </span>
+      </div>
+      <span class="footer-brand-text">Magizh Builders</span>
+    </div>
+
+    <!-- Pricing -->
+    <div class="footer-column">
+      <h4 class="footer-heading">Pricing</h4>
+      <a href="pricing.html" class="footer-link">About</a>
+      <a href="add-properties.html" class="footer-link">Add Properties</a>
+    </div>
+
+    <!-- Legal -->
+    <div class="footer-column">
+      <h4 class="footer-heading">Legal</h4>
+      <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      <a href="license.html" class="footer-link">Licence aggrement</a>
+      <a href="terms.html" class="footer-link">Terms of use</a>
+      <a href="cookies.html" class="footer-link">Cookie Policy</a>
+    </div>
+
+    <!-- Get in touch -->
+    <div class="footer-column footer-contact">
+      <h4 class="footer-heading">Get In Touch</h4>
+
+      <div class="footer-contact-item">
+        <span class="footer-icon">📍</span>
+        <p class="footer-contact-text">
+          39, Kodambakkam Road,<br />
+          Ethirj Nagar,West mambalam,<br />
+          Chennai- 600033,Tamilnadu,<br />
+          India.
+        </p>
+      </div>
+
+      <div class="footer-contact-item">
+        <span class="footer-icon">📞</span>
+        <p class="footer-contact-text">+91 123 456 789</p>
+      </div>
+
+      <div class="footer-contact-item">
+        <span class="footer-icon">✉️</span>
+        <p class="footer-contact-text">Info@magizhbuilders.com</p>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
